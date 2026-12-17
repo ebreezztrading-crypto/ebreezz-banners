@@ -275,11 +275,11 @@
     if (!document.body.classList.contains('index') || document.querySelector('.ebz')) return;
     if (hero) { const a = document.createElement('section'); hero.before(a); views.push(colour(a)); hero.style.display = 'none';
       /* the store header floats over the top of the page: push the banner down by as much as it covers */
-      const clear = () => { a.style.marginTop = ''; let over = 0; const top = a.getBoundingClientRect().top + scrollY;
-        document.querySelectorAll('header').forEach(h => { const cs = getComputedStyle(h); if (!h.getClientRects().length || !/fixed|absolute|sticky/.test(cs.position)) return;
-          const r = h.getBoundingClientRect(); over = Math.max(over, (cs.position === 'fixed' ? r.bottom : r.bottom + scrollY) - top); });
+      const clear = () => { if (scrollY > 2) return; a.style.marginTop = ''; const r = a.getBoundingClientRect(); let over = 0;
+        [.25, .5, .75].forEach(f => { let el = document.elementFromPoint(r.left + r.width * f, Math.max(0, r.top) + 1);
+          while (el && el !== document.body && !a.contains(el)) { if (/fixed|sticky|absolute/.test(getComputedStyle(el).position)) { over = Math.max(over, el.getBoundingClientRect().bottom - r.top); } el = el.parentElement; } });
         if (over > 1) a.style.marginTop = Math.ceil(over) + 'px'; };
-      clear(); addEventListener('load', clear); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(clear, 150); }); }
+      requestAnimationFrame(clear); addEventListener('load', () => setTimeout(clear, 300)); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(clear, 150); }); }
     if (best) { const b = document.createElement('section'); b.style.marginBlock = '32px'; best.after(b); views.push(day(b)); }
     if (CFG.live && window.salla) (window.salla.onReady ? window.salla.onReady(() => live(views)) : live(views));
   }
