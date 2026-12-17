@@ -11,7 +11,8 @@
 
   /* ---------- content ---------- */
   const P = { // product id: names, fallback price, from = price varies by size
-    94499067:   { ar: 'طقم شرشف كوين، 3 قطع', en: 'Queen sheet set, 3 pieces', price: 45 },
+    94499067:   { ar: 'طقم شرشف بغاط كوين، 3 قطع', en: 'Queen fitted sheet set, 3 pieces', price: 45 },
+    1734863900: { ar: 'طقم شرشف مسطح كوين/كنج، 3 قطع', en: 'Queen/King flat sheet set, 3 pieces', price: 45 },
     390576140:  { ar: 'منشفة جسم فاخرة', en: 'Premium body towel', price: 48 },
     672819149:  { ar: 'منشفة جسم قطنية', en: 'Cotton body towel', price: 36 },
     1068216210: { ar: 'روب قطني بغطاء رأس', en: 'Hooded cotton bathrobe', price: 126, from: 1 },
@@ -41,8 +42,8 @@
       t: { ar: ['العصر للعب والتعلّم', 'سجاد ألعاب مانع للانزلاق، 81×152 سم.', 'كل سجاد الأطفال'], en: ['Afternoons are for play', 'Non-slip playroom rugs, 81×152 cm.', 'All playroom rugs'] } },
     { k: 'masa', at: 20,   ar: 'مساء', en: 'Evening', sky: ['#2c2855', '#7b4568'], ink: '#fff', paper: '#2c2855', items: [1068216210, 693055345], cat: 880763279,
       t: { ar: ['دلّل نفسك بعد يوم طويل', 'روب قطن تيري 350 جرام بغطاء رأس وجيبين.', 'كل الأرواب'], en: ['Unwind after a long day', '350 GSM terry cotton, hooded, with two pockets.', 'All bathrobes'] } },
-    { k: 'layl', at: 23,   ar: 'ليل', en: 'Night', sky: ['#07132c', '#14325c'], ink: '#fff', paper: '#0b1c3c', items: [2028258468, 94499067], cat: 1988895766,
-      t: { ar: ['اختم يومك بسرير هادئ', 'أكياس مخدات وشراشف ناعمة بستة ألوان.', 'كل المفارش'], en: ['End the day in a calm bed', 'Soft pillowcases and sheets in six colours.', 'All bedding'] } }
+    { k: 'layl', at: 23,   ar: 'ليل', en: 'Night', sky: ['#07132c', '#14325c'], ink: '#fff', paper: '#0b1c3c', items: [94499067, 1734863900], cat: 1997818829,
+      t: { ar: ['اختم يومك بسرير هادئ', 'شراشف بغاط ومسطحة ناعمة بستة ألوان.', 'كل الشراشف'], en: ['End the day in a calm bed', 'Soft fitted and flat sheets in six colours.', 'All bed sheets'] } }
   ];
   const TXT = {
     ar: { h1: 'اختر لونك، والباقي علينا', p1: 'غرفة نومك وحمّامك بلون واحد. اضغط أي لون وشاهد القطع تتبدّل.', colours: 'الألوان', sum: 'القطع الثلاث', cta1: 'تسوّق المفارش', cur: 'ر.س', from: 'من', am: 'ص', pm: 'م',
@@ -130,7 +131,6 @@
  .ebz-dye .over>.ph .ebz-tag{flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding:5px 14px;font-size:13px;line-height:1.3}
  .ebz-dye .buy{justify-content:space-between;gap:10px}
  .ebz-dye .ebz-btn{padding-inline:20px;min-height:44px}
-}
 }
 
 /* banner 2 */
