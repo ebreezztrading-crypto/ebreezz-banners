@@ -6,7 +6,8 @@
   const CFG = Object.assign({
     img: 'img/',            // folder URL of the images, with a trailing slash
     live: true,             // refresh prices and stock from Salla when available
-    auto: true              // place the banners on the store homepage by itself
+    auto: true,             // place the banners on the store homepage by itself
+    gift: false             // true = show the gift block to every customer, false = only at ?banners=preview
   }, window.EBZ_CONFIG || {});
 
   /* ---------- content ---------- */
@@ -23,7 +24,10 @@
     105313253:  { ar: 'سجادة مطبخ وممر 45×120', en: 'Kitchen runner 45×120', price: 47 },
     1529715449: { ar: 'سجادة الحروف والأرقام', en: 'Letters and numbers rug', price: 111 },
     1793142311: { ar: 'سجادة الغابة والطرق', en: 'Jungle road rug', price: 111 },
-    693055345:  { ar: 'روب حمام وافل', en: 'Waffle bathrobe', price: 92, from: 1 }
+    693055345:  { ar: 'روب حمام وافل', en: 'Waffle bathrobe', price: 92, from: 1 },
+    579349603:  { ar: 'طقم روب فيلور مع شبشب ومنشفة', en: 'Velour robe set with slippers and towel', price: 205, from: 1 },
+    544210673:  { ar: 'طقم مناشف جاكار فيلور، 3 قطع', en: 'Jacquard velour towel set, 3 pieces', price: 61 },
+    756215195:  { ar: 'طقم مناشف رياضية، قطعتان', en: 'Gym towel set, 2 pieces', price: 40 }
   };
   const COLOURS = [
     { k: 'green',  ar: 'أخضر',  en: 'Green',  cloth: '#c0d9a6', bg: '#dcebcc', ink: '#17371f', third: 1876429030, img: 'third-green', towel: 672819149 },
@@ -45,11 +49,19 @@
     { k: 'layl', at: 23,   ar: 'ليل', en: 'Night', sky: ['#07132c', '#14325c'], ink: '#fff', paper: '#0b1c3c', items: [94499067, 1734863900], cat: 1997818829,
       t: { ar: ['اختم يومك بسرير هادئ', 'شراشف بغاط ومسطحة ناعمة بستة ألوان.', 'كل الشراشف'], en: ['End the day in a calm bed', 'Soft fitted and flat sheets in six colours.', 'All bed sheets'] } }
   ];
+  const GIFTS = [
+    { k: 'pamper', id: 579349603,  img: 'gift-couple',   ar: ['دلال كامل', 'روب فيلور مع شبشب ومنشفة مطابقة.'], en: ['Full pamper', 'Velour robe with matching slippers and towel.'] },
+    { k: 'home',   id: 1569102532, img: 'gift-home',     ar: ['للبيت الجديد', 'أربع مناشف قطن 650 جرام بجودة فندقية.'], en: ['New home', 'Four 650 GSM hotel-quality cotton towels.'] },
+    { k: 'chic',   id: 544210673,  img: 'gift-jacquard', ar: ['لمحبّي الأناقة', 'ثلاث مناشف فيلور جاكار 500 جرام.'], en: ['Something elegant', 'Three 500 GSM jacquard velour towels.'] },
+    { k: 'gym',    id: 756215195,  img: 'gift-gym',      ar: ['للرياضي', 'منشفتا رياضة قطن 420 جرام، للوجه والجسم.'], en: ['For the gym-goer', 'Two 420 GSM cotton gym towels, face and body.'] }
+  ];
   const TXT = {
     ar: { h1: 'اختر لونك، والباقي علينا', p1: 'غرفة نومك وحمّامك بلون واحد. اضغط أي لون وشاهد القطع تتبدّل.', colours: 'الألوان', sum: 'القطع الثلاث', cta1: 'تسوّق المفارش', cur: 'ر.س', from: 'من', am: 'ص', pm: 'م',
-      h2: 'يومك مع إبريز', hint: 'اسحب الشمس أو اضغط الوقت', slider: 'وقت اليوم' },
+      h2: 'يومك مع إبريز', hint: 'اسحب الشمس أو اضغط الوقت', slider: 'وقت اليوم',
+      g0: 'موسم الهدايا', g1: 'هدية يستخدمونها كل يوم', g2: 'اختر لمن الهدية، ونرشّح لك طقماً جاهزاً من إبريز.', gw: 'لمن الهدية؟', gb: 'تسوّق هذه الهدية', ga: 'كل أطقم الهدايا' },
     en: { h1: 'Pick your colour. We match the rest.', p1: 'Bed and bath in one shade. Tap a colour and watch every piece change.', colours: 'Colours', sum: 'All three pieces', cta1: 'Shop bedding', cur: 'SAR', from: 'from', am: 'am', pm: 'pm',
-      h2: 'Your day with EBREEZZ', hint: 'Drag the sun or tap a time', slider: 'Time of day' }
+      h2: 'Your day with EBREEZZ', hint: 'Drag the sun or tap a time', slider: 'Time of day',
+      g0: 'Gifting season', g1: 'A gift they will use every day', g2: 'Pick who it is for and we suggest a ready EBREEZZ set.', gw: 'Who is it for?', gb: 'Shop this gift', ga: 'All gift sets' }
   };
 
   /* ---------- styles ---------- */
@@ -175,6 +187,45 @@
  .ebz-day .st{font-size:14px}.ebz-day .st[aria-pressed=true]{font-size:16px}
  .ebz-day .sun{width:54px;height:54px;margin:-27px 0 0 -27px}
 }
+/* banner 3 */
+.ebz-gift .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4cqw,64px);align-items:center;padding:clamp(24px,3.5cqw,56px) clamp(20px,4cqw,72px);background:#f4efe6;color:#1e4a35;--ink:#1e4a35;--paper:#fff}
+.ebz-gift .eyebrow{display:inline-block;font-size:14px;font-weight:700;background:#fff;padding:4px 12px;border-radius:99px}
+.ebz-gift h2{font-size:clamp(28px,3.2cqw,46px);font-weight:800;line-height:1.25;margin-top:12px;text-wrap:balance;color:inherit}
+.ebz-gift .lead{font-size:17px;margin-top:10px;max-width:40ch}
+.ebz-gift fieldset{margin-top:22px}
+.ebz-gift legend{font-size:15px;font-weight:700;margin-bottom:10px}
+.ebz-gift .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ebz-gift label{position:relative;display:block;cursor:pointer;margin:0}
+.ebz-gift input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ebz-gift .box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:12px 6px;border-radius:12px;background:#fff;font-size:15px;font-weight:700;line-height:1.3;text-align:center;box-shadow:0 4px 14px -8px rgba(0,0,0,.35);transition:transform .2s,background .25s,color .25s}
+.ebz-gift .box svg{width:34px;height:34px;overflow:visible}
+.ebz-gift .box .lid{transition:transform .35s cubic-bezier(.2,.9,.25,1.3);transform-origin:50% 100%}
+.ebz-gift label:hover .box{transform:translateY(-3px)}
+.ebz-gift input:checked+.box{background:#1e4a35;color:#fff}
+.ebz-gift input:checked+.box .lid{transform:translateY(-5px) rotate(-12deg)}
+.ebz-gift .note{font-size:16px;margin-top:16px;min-height:1.5em}
+.ebz-gift .buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:16px}
+.ebz-gift .more{font-weight:700;text-decoration:underline!important;text-underline-offset:4px}
+.ebz-gift .card{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);aspect-ratio:1/1;isolation:isolate}
+.ebz-gift .card img{position:absolute;inset:0;object-position:50% 35%;transition:opacity .3s}
+.ebz-gift .card .ebz-tag{position:absolute;inset-inline:14px;bottom:14px;z-index:3}
+.ebz-gift .rb{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ebz-gift .rb::before,.ebz-gift .rb::after{content:"";position:absolute;background:linear-gradient(90deg,#0a4d3a,#1f7d60 45%,#0a4d3a);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .4s cubic-bezier(.6,0,.3,1)}
+.ebz-gift .rb::before{top:0;bottom:0;left:calc(50% - 16px);width:32px;transform:scaleY(0);transform-origin:50% 0}
+.ebz-gift .rb::after{left:0;right:0;top:calc(50% - 16px);height:32px;background:linear-gradient(#0a4d3a,#1f7d60 45%,#0a4d3a);transform:scaleX(0);transform-origin:0 50%}
+.ebz-gift .rb svg{position:absolute;left:50%;top:50%;width:120px;height:72px;margin:-44px 0 0 -60px;transform:scale(0);transition:transform .35s .15s cubic-bezier(.2,.9,.25,1.3)}
+.ebz-gift .wrapped .rb::before{transform:scaleY(1)}.ebz-gift .wrapped .rb::after{transform:scaleX(1)}.ebz-gift .wrapped .rb svg{transform:scale(1)}
+.ebz-gift .wrapped .ebz-tag{opacity:0}
+.ebz-gift .card .ebz-tag{transition:opacity .3s,transform .2s}
+@container (max-width:760px){
+ .ebz-gift .in{grid-template-columns:1fr;gap:18px;padding:26px 16px 28px}
+ .ebz-gift .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ebz-gift .box{flex-direction:row;min-height:58px;font-size:14px;gap:8px}
+ .ebz-gift .box svg{width:26px;height:26px;flex:none}
+ .ebz-gift .card{order:2;aspect-ratio:4/4.2}
+ .ebz-gift .copy{display:contents}
+ .ebz-gift .head{order:0}.ebz-gift fieldset{order:1;margin-top:0}.ebz-gift .note{order:3;margin-top:0}.ebz-gift .buy{order:4;margin-top:0;justify-content:space-between}
+}
 @media (prefers-reduced-motion:reduce){.ebz *,.ebz *::before,.ebz *::after{animation:none!important;transition:none!important}}`;
 
   /* ---------- helpers ---------- */
@@ -273,6 +324,33 @@
     clicks(root); return { refresh: () => cards(), go, draw };
   }
 
+  /* ---------- banner 3: gift ---------- */
+  const BOX = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="15" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 15v16" stroke="currentColor" stroke-width="2.2"/><g class="lid"><rect x="3" y="9" width="28" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 9c-2-5-8-6-8-2s6 2 8 2c2 0 8 2 8-2s-6-3-8 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g></svg>';
+  const BOW = '<svg viewBox="0 0 120 72" aria-hidden="true"><path d="M60 36C44 10 10 4 10 26s34 16 50 10M60 36c16-26 50-32 50-10S76 46 60 36" fill="#1f7d60" stroke="#0a4d3a" stroke-width="3"/><path d="M60 36l-16 32M60 36l16 32" stroke="#0a4d3a" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="36" r="9" fill="#0a4d3a"/></svg>';
+  function gift(root, L = lang()) {
+    styles(); const t = TXT[L]; let cur = 0, run = 0, used = false;
+    root.className = 'ebz ebz-gift'; root.lang = L; root.dir = L === 'ar' ? 'rtl' : 'ltr';
+    root.innerHTML = `<div class="in"><div class="copy"><div class="head"><span class="eyebrow">${t.g0}</span><h2>${t.g1}</h2><p class="lead">${t.g2}</p></div>
+      <fieldset><legend>${t.gw}</legend><div class="picks" role="radiogroup" aria-label="${t.gw}">${GIFTS.map((g, i) => `<label><input type="radio" name="ebz-g" value="${i}"${i ? '' : ' checked'}><span class="box">${BOX}<span>${g[L][0]}</span></span></label>`).join('')}</div></fieldset>
+      <p class="note" aria-live="polite"></p>
+      <div class="buy"><a class="ebz-btn" data-ebz="gift"></a><a class="more" href="${link(L, 'c', 571461258)}" data-ebz="gift" data-cat="571461258">${t.ga}</a></div></div>
+      <div class="card wrapped"><img alt="" decoding="async"><span class="tagslot"></span><div class="rb">${BOW}</div></div></div>`;
+    const card = root.querySelector('.card'), img = card.querySelector('img'), slot = card.querySelector('.tagslot'), btn = root.querySelector('.ebz-btn'), note = root.querySelector('.note');
+    const paint = () => { const g = GIFTS[cur], p = P[g.id];
+      img.src = src(g.img); img.alt = p[L]; note.textContent = g[L][1];
+      slot.innerHTML = p.off ? '' : tag(g.id, L, 'gift'); btn.href = link(L, 'p', g.id); btn.dataset.id = g.id; btn.textContent = t.gb; };
+    paint();
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function pick(i) { if (i === cur && !card.classList.contains('wrapped')) return; cur = i; const me = ++run; used = true; track('ebz_gift', { gift: GIFTS[i].k });
+      if (calm()) { paint(); card.classList.remove('wrapped'); return; }
+      card.classList.add('wrapped'); const next = new Image(); next.src = src(GIFTS[i].img);
+      await Promise.all([wait(450), next.decode().catch(() => 0)]); if (me !== run) return; paint();
+      await wait(250); if (me !== run) return; card.classList.remove('wrapped'); }
+    root.querySelector('.picks').addEventListener('change', e => pick(+e.target.value));
+    onSeen(root, () => { GIFTS.forEach(g => { new Image().src = src(g.img); }); setTimeout(() => { if (!used) { card.classList.remove('wrapped'); used = true; } }, 900); });
+    clicks(root); return { refresh: paint, pick };
+  }
+
   /* ---------- live prices from Salla ---------- */
   async function live(views) {
     try { const r = await window.salla.product.fetch({ source: 'selected', source_value: Object.keys(P).map(Number) });
@@ -298,8 +376,14 @@
         box.style.setProperty('--fit', Math.round(Math.min(760, Math.max(500, innerHeight - top - bot))) + 'px'); fitW = innerWidth; };
       requestAnimationFrame(clear); addEventListener('load', () => setTimeout(clear, 300)); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== fitW) { clear(); fit(); } }, 150); }); }
     if (best) { const b = document.createElement('section'); b.style.marginBlock = '32px'; best.after(b); views.push(day(b)); }
+    /* banner 3 replaces the countdown offer block (found by its seconds/minutes labels) */
+    const giftOn = CFG.gift || location.search.indexOf('banners=preview') >= 0;   /* gift block: preview link only until approved */
+    if (best && giftOn) { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, offer = null;
+      while ((n = w.nextNode())) { if (/^\s*(ثانية|Seconds?)\s*$/i.test(n.nodeValue) && !n.parentElement.closest('.ebz')) { let el = n.parentElement;
+          while (el.parentElement && !el.parentElement.contains(best)) el = el.parentElement; if (el.parentElement && !el.contains(best)) { offer = el; break; } } }
+      if (offer) { const c = document.createElement('section'); c.style.marginBlock = '32px'; offer.before(c); views.push(gift(c)); offer.style.display = 'none'; } }
     if (CFG.live && window.salla) (window.salla.onReady ? window.salla.onReady(() => live(views)) : live(views));
   }
-  window.EBZ = { colour, day, live };
+  window.EBZ = { colour, day, gift, live };
   if (CFG.auto) document.readyState === 'loading' ? addEventListener('DOMContentLoaded', place) : place();
 })();
