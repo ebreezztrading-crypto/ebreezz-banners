@@ -171,7 +171,8 @@
 
   /* ---------- helpers ---------- */
   const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const lang = () => (document.documentElement.lang || 'ar').startsWith('en') ? 'en' : 'ar';
+  const lang = () => { const m = location.pathname.match(/^\/(ar|en)(\/|$)/i), h = document.documentElement;   /* the address decides first: a browser's translate tool can change the page's lang tag */
+    return m ? m[1].toLowerCase() : (h.dir === 'rtl' || !(h.lang || 'ar').startsWith('en')) ? 'ar' : 'en'; };
   const track = (event, data) => (window.dataLayer = window.dataLayer || []).push({ event, ...data });
   const src = n => CFG.img + n + '.webp';
   const link = (L, kind, id) => `https://ebreezz.com/${L}/-/${kind}${id}`;
