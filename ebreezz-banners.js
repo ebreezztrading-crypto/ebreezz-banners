@@ -273,7 +273,13 @@
   function place() {
     const hero = [...document.querySelectorAll('.advanced-slider')].find(h => h.getClientRects().length) || document.querySelector('.advanced-slider'), /* one slider per language: use the one on screen */ best = document.querySelector('.fixed-products'), views = [];
     if (!document.body.classList.contains('index') || document.querySelector('.ebz')) return;
-    if (hero) { const a = document.createElement('section'); hero.before(a); views.push(colour(a)); hero.style.display = 'none'; }
+    if (hero) { const a = document.createElement('section'); hero.before(a); views.push(colour(a)); hero.style.display = 'none';
+      /* the store header floats over the top of the page: push the banner down by as much as it covers */
+      const clear = () => { a.style.marginTop = ''; let over = 0; const top = a.getBoundingClientRect().top + scrollY;
+        document.querySelectorAll('header').forEach(h => { const cs = getComputedStyle(h); if (!h.getClientRects().length || !/fixed|absolute|sticky/.test(cs.position)) return;
+          const r = h.getBoundingClientRect(); over = Math.max(over, (cs.position === 'fixed' ? r.bottom : r.bottom + scrollY) - top); });
+        if (over > 1) a.style.marginTop = Math.ceil(over) + 'px'; };
+      clear(); addEventListener('load', clear); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(clear, 150); }); }
     if (best) { const b = document.createElement('section'); b.style.marginBlock = '32px'; best.after(b); views.push(day(b)); }
     if (CFG.live && window.salla) (window.salla.onReady ? window.salla.onReady(() => live(views)) : live(views));
   }
