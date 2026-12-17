@@ -27,7 +27,8 @@
     693055345:  { ar: 'روب حمام وافل', en: 'Waffle bathrobe', price: 92, from: 1 },
     579349603:  { ar: 'طقم روب فيلور مع شبشب ومنشفة', en: 'Velour robe set with slippers and towel', price: 205, from: 1 },
     544210673:  { ar: 'طقم مناشف جاكار فيلور، 3 قطع', en: 'Jacquard velour towel set, 3 pieces', price: 61 },
-    756215195:  { ar: 'طقم مناشف رياضية، قطعتان', en: 'Gym towel set, 2 pieces', price: 40 }
+    756215195:  { ar: 'طقم مناشف رياضية، قطعتان', en: 'Gym towel set, 2 pieces', price: 40 },
+    1367696299: { ar: 'دعّاسة مدخل 60×90 سم', en: 'Entrance mat, 60×90 cm', price: 64 }
   };
   const COLOURS = [
     { k: 'green',  ar: 'أخضر',  en: 'Green',  cloth: '#c0d9a6', bg: '#dcebcc', ink: '#17371f', third: 1876429030, img: 'third-green', towel: 672819149 },
@@ -50,8 +51,8 @@
       t: { ar: ['اختم يومك بسرير هادئ', 'شراشف بغاط ومسطحة ناعمة بستة ألوان.', 'كل الشراشف'], en: ['End the day in a calm bed', 'Soft fitted and flat sheets in six colours.', 'All bed sheets'] } }
   ];
   const GIFTS = [
-    { k: 'pamper', id: 579349603,  img: 'gift-couple',   ar: ['دلال كامل', 'روب فيلور مع شبشب ومنشفة مطابقة.'], en: ['Full pamper', 'Velour robe with matching slippers and towel.'] },
-    { k: 'home',   id: 1569102532, img: 'gift-home',     ar: ['للبيت الجديد', 'أربع مناشف قطن 650 جرام بجودة فندقية.'], en: ['New home', 'Four 650 GSM hotel-quality cotton towels.'] },
+    { k: 'pamper', id: 579349603,  img: 'gift-couple', fit: 'contain',   ar: ['دلال كامل', 'روب فيلور مع شبشب ومنشفة مطابقة.'], en: ['Full pamper', 'Velour robe with matching slippers and towel.'] },
+    { k: 'home',   id: 1367696299, img: 'gift-door',     ar: ['للبيت الجديد', 'دعّاسة مدخل مانعة للانزلاق تحبس الغبار والأوساخ عند الباب.'], en: ['New home', 'A non-slip entrance mat that keeps dust and dirt at the door.'] },
     { k: 'chic',   id: 544210673,  img: 'gift-jacquard', ar: ['لمحبّي الأناقة', 'ثلاث مناشف فيلور جاكار 500 جرام.'], en: ['Something elegant', 'Three 500 GSM jacquard velour towels.'] },
     { k: 'gym',    id: 756215195,  img: 'gift-gym',      ar: ['للرياضي', 'منشفتا رياضة قطن 420 جرام، للوجه والجسم.'], en: ['For the gym-goer', 'Two 420 GSM cotton gym towels, face and body.'] }
   ];
@@ -206,9 +207,13 @@
 .ebz-gift .note{font-size:16px;margin-top:16px;min-height:1.5em}
 .ebz-gift .buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:16px}
 .ebz-gift .more{font-weight:700;text-decoration:underline!important;text-underline-offset:4px}
-.ebz-gift .card{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);aspect-ratio:1/1;isolation:isolate}
-.ebz-gift .card img{position:absolute;inset:0;object-position:50% 35%;transition:opacity .3s}
-.ebz-gift .card .ebz-tag{position:absolute;inset-inline:14px;bottom:14px;z-index:3}
+.ebz-gift .card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);isolation:isolate}
+.ebz-gift .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ece9e4}
+.ebz-gift .ph img{position:absolute;inset:0;object-position:50% 40%}
+.ebz-gift .ph .bgimg{display:none;filter:blur(22px) saturate(.9);transform:scale(1.25);opacity:.85}
+.ebz-gift .whole .bgimg{display:block}.ebz-gift .whole .main{object-fit:contain;object-position:50% 50%}
+.ebz-gift .tagslot{padding:10px;min-height:68px}
+.ebz-gift .tagslot .ebz-tag{box-shadow:none;background:#f7f4ef}
 .ebz-gift .rb{position:absolute;inset:0;z-index:2;pointer-events:none}
 .ebz-gift .rb::before,.ebz-gift .rb::after{content:"";position:absolute;background:linear-gradient(90deg,#0a4d3a,#1f7d60 45%,#0a4d3a);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .4s cubic-bezier(.6,0,.3,1)}
 .ebz-gift .rb::before{top:0;bottom:0;left:calc(50% - 16px);width:32px;transform:scaleY(0);transform-origin:50% 0}
@@ -222,7 +227,7 @@
  .ebz-gift .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ebz-gift .box{flex-direction:row;min-height:58px;font-size:14px;gap:8px}
  .ebz-gift .box svg{width:26px;height:26px;flex:none}
- .ebz-gift .card{order:2;aspect-ratio:4/4.2}
+ .ebz-gift .card{order:2}.ebz-gift .ph{aspect-ratio:1/1}
  .ebz-gift .copy{display:contents}
  .ebz-gift .head{order:0}.ebz-gift fieldset{order:1;margin-top:0}.ebz-gift .note{order:3;margin-top:0}.ebz-gift .buy{order:4;margin-top:0;justify-content:space-between}
 }
@@ -334,10 +339,10 @@
       <fieldset><legend>${t.gw}</legend><div class="picks" role="radiogroup" aria-label="${t.gw}">${GIFTS.map((g, i) => `<label><input type="radio" name="ebz-g" value="${i}"${i ? '' : ' checked'}><span class="box">${BOX}<span>${g[L][0]}</span></span></label>`).join('')}</div></fieldset>
       <p class="note" aria-live="polite"></p>
       <div class="buy"><a class="ebz-btn" data-ebz="gift"></a><a class="more" href="${link(L, 'c', 571461258)}" data-ebz="gift" data-cat="571461258">${t.ga}</a></div></div>
-      <div class="card wrapped"><img alt="" decoding="async"><span class="tagslot"></span><div class="rb">${BOW}</div></div></div>`;
-    const card = root.querySelector('.card'), img = card.querySelector('img'), slot = card.querySelector('.tagslot'), btn = root.querySelector('.ebz-btn'), note = root.querySelector('.note');
+      <div class="card wrapped"><div class="ph"><img class="bgimg" alt="" aria-hidden="true" decoding="async"><img class="main" alt="" decoding="async"><div class="rb">${BOW}</div></div><div class="tagslot"></div></div></div>`;
+    const card = root.querySelector('.card'), img = card.querySelector('img.main'), bgimg = card.querySelector('img.bgimg'), slot = card.querySelector('.tagslot'), btn = root.querySelector('.ebz-btn'), note = root.querySelector('.note');
     const paint = () => { const g = GIFTS[cur], p = P[g.id];
-      img.src = src(g.img); img.alt = p[L]; note.textContent = g[L][1];
+      img.src = src(g.img); img.alt = p[L]; if (g.fit === 'contain') bgimg.src = src(g.img); else bgimg.removeAttribute('src'); card.classList.toggle('whole', g.fit === 'contain'); note.textContent = g[L][1];
       slot.innerHTML = p.off ? '' : tag(g.id, L, 'gift'); btn.href = link(L, 'p', g.id); btn.dataset.id = g.id; btn.textContent = t.gb; };
     paint();
     const wait = ms => new Promise(r => setTimeout(r, ms));
