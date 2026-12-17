@@ -116,13 +116,21 @@
  .ebz-tag{font-size:14px}
 }
 @container (max-width:520px){
- .ebz-dye .scene,.ebz-dye .over{grid-template-columns:1fr 1fr;grid-template-rows:auto 78cqw 52cqw}
- .ebz-dye .scene{grid-template-rows:1fr 78cqw 52cqw}
- .ebz-dye .bed{grid-column:1/3;grid-row:2}.ebz-dye .two{grid-column:1;grid-row:3}.ebz-dye .tri{grid-column:2;grid-row:3}
- .ebz-dye .over>.two .ebz-tag,.ebz-dye .over>.tri .ebz-tag{flex-direction:column;align-items:flex-start;gap:0;padding-block:6px}
+ /* phone: the whole banner fits between the store's top bar and its bottom menu (height set by the script as --fit) */
+ .ebz-dye .in{height:var(--fit,150cqw)}
+ .ebz-dye .over{height:100%;grid-template-columns:62fr 38fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+ .ebz-dye .scene{grid-template-columns:62fr 38fr;grid-template-rows:var(--copy,200px) minmax(0,1fr) minmax(0,1fr)}
+ .ebz-dye .bed{grid-column:1;grid-row:2/4}.ebz-dye .two{grid-column:2;grid-row:2}.ebz-dye .tri{grid-column:2;grid-row:3}
+ .ebz-dye .copy{padding:16px 16px 14px;gap:12px}
+ .ebz-dye h2{font-size:min(24px,6.4cqw)}
+ .ebz-dye .copy p{display:none}
+ .ebz-dye .cloth{min-height:48px;font-size:min(13px,3.35cqw)}
+ .ebz-dye .over>.ph{padding:6px}
+ .ebz-dye .over>.bed .ebz-tag{min-width:0}
+ .ebz-dye .over>.ph .ebz-tag{flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding:5px 14px;font-size:13px;line-height:1.3}
  .ebz-dye .buy{justify-content:space-between;gap:10px}
- .ebz-dye .cloth{font-size:min(13px,3.35cqw)}
- .ebz-dye .ebz-btn{padding-inline:20px}
+ .ebz-dye .ebz-btn{padding-inline:20px;min-height:44px}
+}
 }
 
 /* banner 2 */
@@ -203,6 +211,7 @@
       box.style.setProperty('--ink', cur.ink); box.style.setProperty('--paper', '#fff');
     };
     box.prepend(scene(cur)); paint();
+    const copyEl = root.querySelector('.copy'); new ResizeObserver(() => box.style.setProperty('--copy', copyEl.offsetHeight + 'px')).observe(copyEl);
     const warm = () => { if (!navigator.connection?.saveData) COLOURS.forEach(c => ['bed-' + c.k, 'towel-' + c.k, c.img].forEach(f => { new Image().src = src(f); })); };
     async function pick(i, at) {
       const c = COLOURS[i]; if (c === cur) return; cur = c; const me = ++run; used = true;
@@ -279,8 +288,15 @@
       const clear = () => { if (scrollY > 2) return; a.style.marginTop = ''; const r = a.getBoundingClientRect(); let over = 0;
         [.25, .5, .75].forEach(f => { let el = document.elementFromPoint(r.left + r.width * f, Math.max(0, r.top) + 1);
           while (el && el !== document.body && !a.contains(el)) { if (/fixed|sticky|absolute/.test(getComputedStyle(el).position)) { over = Math.max(over, el.getBoundingClientRect().bottom - r.top); } el = el.parentElement; } });
-        if (over > 1) a.style.marginTop = Math.ceil(over) + 'px'; };
-      requestAnimationFrame(clear); addEventListener('load', () => setTimeout(clear, 300)); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(clear, 150); }); }
+        if (over > 1) a.style.marginTop = Math.ceil(over) + 'px'; fit(); };
+      /* on a phone, size the banner to the screen left between the top bar and any bottom menu bar */
+      let fitW = 0; const fit = () => { const box = a.querySelector('.in'); if (!box) return;
+        if (a.clientWidth > 520) { box.style.removeProperty('--fit'); return; }
+        let bot = 0, el = document.elementFromPoint(innerWidth / 2, innerHeight - 2);
+        while (el && el !== document.body && !a.contains(el)) { if (getComputedStyle(el).position === 'fixed') bot = Math.max(bot, innerHeight - el.getBoundingClientRect().top); el = el.parentElement; }
+        const top = a.getBoundingClientRect().top + scrollY;
+        box.style.setProperty('--fit', Math.round(Math.min(760, Math.max(500, innerHeight - top - bot))) + 'px'); fitW = innerWidth; };
+      requestAnimationFrame(clear); addEventListener('load', () => setTimeout(clear, 300)); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== fitW) { clear(); fit(); } }, 150); }); }
     if (best) { const b = document.createElement('section'); b.style.marginBlock = '32px'; best.after(b); views.push(day(b)); }
     if (CFG.live && window.salla) (window.salla.onReady ? window.salla.onReady(() => live(views)) : live(views));
   }
