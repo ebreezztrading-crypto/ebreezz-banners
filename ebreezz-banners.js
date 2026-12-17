@@ -7,7 +7,7 @@
     img: 'img/',            // folder URL of the images, with a trailing slash
     live: true,             // refresh prices and stock from Salla when available
     auto: true,             // place the banners on the store homepage by itself
-    gift: false             // true = show the gift block to every customer, false = only at ?banners=preview
+    gift: true              // true = show the gift block to every customer, false = only at ?banners=preview
   }, window.EBZ_CONFIG || {});
 
   /* ---------- content ---------- */
