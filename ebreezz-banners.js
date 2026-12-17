@@ -28,7 +28,7 @@
     579349603:  { ar: 'طقم روب فيلور مع شبشب ومنشفة', en: 'Velour robe set with slippers and towel', price: 205, from: 1 },
     544210673:  { ar: 'طقم مناشف جاكار فيلور، 3 قطع', en: 'Jacquard velour towel set, 3 pieces', price: 61 },
     756215195:  { ar: 'طقم مناشف رياضية، قطعتان', en: 'Gym towel set, 2 pieces', price: 40 },
-    1008347507: { ar: 'دعّاسة مدخل 50×80 سم', en: 'Entrance mat, 50×80 cm', price: 55 }
+    1367696299: { ar: 'دعّاسة مدخل 60×90 سم', en: 'Entrance mat, 60×90 cm', price: 64 }
   };
   const COLOURS = [
     { k: 'green',  ar: 'أخضر',  en: 'Green',  cloth: '#c0d9a6', bg: '#dcebcc', ink: '#17371f', third: 1876429030, img: 'third-green', towel: 672819149 },
@@ -52,7 +52,7 @@
   ];
   const GIFTS = [
     { k: 'pamper', id: 579349603,  img: 'gift-couple', fit: 'contain',   ar: ['دلال كامل', 'روب فيلور مع شبشب ومنشفة مطابقة.'], en: ['Full pamper', 'Velour robe with matching slippers and towel.'] },
-    { k: 'home',   id: 1008347507, img: 'gift-mat',      ar: ['للبيت الجديد', 'دعّاسة مدخل مانعة للانزلاق بأربعة ألوان، تحبس الغبار والأوساخ عند الباب.'], en: ['New home', 'A non-slip entrance mat in four colours that keeps dust and dirt at the door.'] },
+    { k: 'home',   id: 1367696299, img: 'gift-mat',      ar: ['للبيت الجديد', 'دعّاسة مدخل مانعة للانزلاق تحبس الغبار والأوساخ عند الباب، بثلاثة ألوان.'], en: ['New home', 'A non-slip entrance mat that keeps dust and dirt at the door, in three colours.'] },
     { k: 'chic',   id: 544210673,  img: 'gift-jacquard', ar: ['لمحبّي الأناقة', 'ثلاث مناشف فيلور جاكار 500 جرام.'], en: ['Something elegant', 'Three 500 GSM jacquard velour towels.'] },
     { k: 'gym',    id: 756215195,  img: 'gift-gym',      ar: ['للرياضي', 'منشفتا رياضة قطن 420 جرام، للوجه والجسم.'], en: ['For the gym-goer', 'Two 420 GSM cotton gym towels, face and body.'] }
   ];
