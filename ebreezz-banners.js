@@ -366,7 +366,9 @@
   function place() {
     const hero = [...document.querySelectorAll('.advanced-slider')].find(h => h.getClientRects().length) || document.querySelector('.advanced-slider'), /* one slider per language: use the one on screen */ best = document.querySelector('.fixed-products'), views = [];
     if (!document.body.classList.contains('index') || document.querySelector('.ebz')) return;
-    if (hero) { const a = document.createElement('section'); hero.before(a); views.push(colour(a)); hero.style.display = 'none';
+    /* the loader already put a placeholder at the top of the page: fill it. Without one, swap in front of the old slider as before */
+    const ph = document.getElementById('ebz-ph');
+    if (hero || ph) { const a = ph || document.createElement('section'); if (!ph) hero.before(a); else { ph.removeAttribute('id'); ph.style.minHeight = ''; ph.style.background = ''; } views.push(colour(a)); if (hero) hero.style.display = 'none';
       /* the store header floats over the top of the page: push the banner down by as much as it covers */
       const clear = () => { if (scrollY > 2) return; a.style.marginTop = ''; const r = a.getBoundingClientRect(); let over = 0;
         [.25, .5, .75].forEach(f => { let el = document.elementFromPoint(r.left + r.width * f, Math.max(0, r.top) + 1);
